@@ -7,7 +7,7 @@
 	<style>
 		@font-face {
 			font-family: "custom";
-			src: url("DeadSerious-Regular.ttf");
+			src: url("DeadSerious-VF.ttf");
 		}
 
 		body {
@@ -80,6 +80,9 @@ font-synthesis: none;
 		}
 		red {
 			color: #c00;
+        }
+		blue {
+			color: #40d;
         }
 		#settings red {
             position: relative;
@@ -172,7 +175,8 @@ font-synthesis: none;
 			line-height: normal;
 			list-style-type: none;
 			list-style-position: inside;
-			font-size: 13.3px;
+			/*font-size: 13.3px;*/
+            font-size: 60%;
 			padding: 0;
 			>li {
 				padding: 0;
@@ -191,7 +195,7 @@ font-synthesis: none;
 					content: "v" attr(data-v) "   ";
 					display: inline;
 					white-space: pre;
-					font-variation-settings: "MONO" 0, "wdth" 90, "wght" 450;
+					font-variation-settings: "MONO" 0, "wdth" 90, "wght" 700;
 				}
 			}
 		}
@@ -419,7 +423,7 @@ font-synthesis: none;
 		//		elem.checked = false;
 		//		elem.onchange();
 		//	});
-			//fontwt.onchange();
+			fontwt.onchange();
 			//fontwid.onchange();
 			fontsize.onchange();
 			//font2.checked = true;
@@ -447,10 +451,10 @@ font-synthesis: none;
         }
 	</script>
 </head>
-<body onload="init()" data-version="0.185">
+<body onload="init()" data-version="0.482">
 
 <nav id="sidebar">
-<div style="font-variation-settings: 'MONO' 1, 'wght' 700"><b>Dead Serious</b><small> v<span id="fontversion"></span></small></div>
+<div style="font-variation-settings: 'MONO' 1, 'wght' 700"><b>Dead Serious</b><!--<small> v<span id="fontversion"></span></small>--></div>
 <!--<small id="fontname">
     <span class="excludefrommono">Proportional </span>
     <span id="fontregu">Regular</span>
@@ -462,20 +466,6 @@ font-synthesis: none;
 <font-var-item>
 </font-var-item><!--
 <h3>Font variation settings</h3>
-<font-var-item>
-    <div style="display: flex; flex-direction: row; font-size: 85%">
-        <code>'wght'</code>
-        <span style="flex-grow: 1;">&nbsp;Weight</span>
-        <code id="fontwtlbl" class="fontlbl"></code>
-    </div>
-    <div style="margin-left: 50px; display: block;">
-        <input style="width: calc(100% - 10px); margin-bottom: -3px;" type="range" id="fontwt" value=400 min=400 max=700 onmousemove="setWeight(this.value)" onchange="setWeight(this.value)" list="weights"><datalist id="weights"><option>400</option><option>700</option></datalist>
-        <div style="display: flex; flex-direction: row; font-size: 75%;">
-            <label for="fontwt" onclick="setinput(fontwt, 400)" style="flex-grow: 1; font-weight: 400; text-align:center;">Regular</label>
-            <label for="fontwt" onclick="setinput(fontwt, 700)" style="flex-grow: 1; font-weight: 700; text-align:right;">Bold</label>
-        </div>
-    </div>
-</font-var-item>
 <font-var-item>
     <div style="display: flex; flex-direction: row; font-size: 85%">
         <code>'MONO'</code>
@@ -502,6 +492,17 @@ font-synthesis: none;
         <input type="range" style="width: calc(100% - 10px);" id="fontsize" value=21 min=10 max=50 onmousemove="setSize(this.value)" onchange="setSize(this.value)" list="fontsizes"><datalist id="fontsizes"><option>10</option><option>20</option><option>30</option><option>40</option><option>50</option></datalist>
         </div>
         <label for="fontsize" id="fontsizelbl" class="fontlbl"></label>
+    </div>
+<b>Weight</b>
+    <div style="display: flex; flex-direction: row; font-size: 85%">
+        <div style="display: block;">
+            <input style="width: calc(100% - 10px); margin-bottom: -3px;" type="range" id="fontwt" value=400 min=400 max=700 onmousemove="setWeight(this.value)" onchange="setWeight(this.value)" list="weights"><datalist id="weights"><option>400</option><option>700</option></datalist>
+            <div style="display: flex; flex-direction: row;">
+                <label for="fontwt" onclick="setinput(fontwt, 400)" style="flex-grow: 1; font-weight: 400; text-align:left;">Regular</label>
+                <label for="fontwt" onclick="setinput(fontwt, 700)" style="flex-grow: 1; font-weight: 700; text-align:right;">Bold</label>
+            </div>
+        </div>
+        <label for="fontwt" id="fontwtlbl" class="fontlbl"></label>
     </div>
 <!--<ul>
 
@@ -531,30 +532,23 @@ font-synthesis: none;
 
 <font-tab role="tabpanel" id="tab_overview" aria-labelledby="btn_overview" hidden>
 <font-block>
-    <block-title data-proportional style="font-size: 150%; color: #333; font-weight: calc(var(--wght) + 300); margin-bottom: calc(0.5 * var(--size));">Dead Serious <a href="DeadSerious-Regular.ttf" style="font-size: 66%;">(download v0.187)</a></block-title>
+    <block-title data-proportional style="font-size: 150%; color: #333; font-weight: calc(var(--wght) + 300); margin-bottom: calc(0.5 * var(--size));">Dead Serious<small> v<span id="fontversion"></span></small></block-title>
+    <block-glyphs style="font-size: 80%;"><a href="DeadSerious-VF.ttf">download variable font</a><span style="font-size: 80%;"> (supports any weight in between 400 and 700)</span></block-glyphs>
+    <block-glyphs style="font-size: 80%;">download static fonts: <a href="DeadSerious-Regular.ttf" style="font-weight: 400">regular</a>, <a href="DeadSerious-Bold.ttf" style="font-weight: 700">bold</a></block-glyphs>
+</font-block>
+
+<font-block>
     <block-glyphs>ABCDEFGHIJKLMNOPQRSTUVWXYZ
 abcdefghijklmnopqrstuvwxyz
 0123456789</block-glyphs>
 </font-block>
 
 <font-block>
-</font-block>
-
-<font-block>
     <!--<block-glyphs>/ˌɔː.tə.baɪˈɒɡ.ɹə.fi/</block-glyphs>-->
-    <block-title><blue>Editable text area</blue></block-title>
-    <block-glyphs contenteditable style="background-color:#6f88; width: 30em; max-width: 95vw; white-space: unset">De bever faxt zĳn klompje aquadynamisch weg.<br>Smørrebrød med æg og rejer<br>Déçu du goût de votre aïoli au jalapeño</block-glyphs>
+    <block-title>Editable text area</block-title>
+    <block-glyphs contenteditable style="background-color:#6f88; width: 30em; max-width: 95vw; white-space: unset">De bever faxt zĳn klompje aquadynamisch weg.<br>Déçu du goût de ce jalapeño à l'aïoli et aux œufs<br>Jeg får smørrebrød med æg og rejer</block-glyphs>
     <!--<block-glyphs>Τηγανητό αβγό</block-glyphs>-->
 </font-block>
-
-
-<!--<font-block>
-    <block-title data-proportional>Changelog</block-title>
-    <ul class="changelog">
-<li data-v="0.185" data-d="2026 Dec ??">Earliest version up</li>
-</ul>
-</font-block>
-</font-tab>-->
 
 <!--<font-tab role="tabpanel" id="tab_latin" aria-labelledby="btn_latin" hidden>-->
 <font-block>
@@ -566,53 +560,82 @@ abcdefghijklmnopqrstuvwxyz
 
 <font-block>
     <block-title>Latin-1 Supplement</block-title>
-    <block-glyphs>&nbsp;¡<!--¢£¤¥¦§-->¨<!--©ª«¬-®¯-->°<!--±²³-->´<!--µ-->¶·¸<!--¹º»¼½¾-->¿
+    <block-glyphs>&nbsp;¡¢£¤¥¦§¨©ª«¬-®¯°±²³´µ¶·¸¹º»¼½¾¿
 ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞß
 àáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ</block-glyphs>
 </font-block>
 
 <font-block>
     <block-title>Latin Extended-A</block-title>
-    <block-glyphs>ıĲĳŒœŸ</block-glyphs>
-    <!--<block-glyphs><highlight>ĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğ
+    <block-glyphs>ĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğ
 ĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿ
 ŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞş
-ŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſ</highlight></block-glyphs>-->
+ŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſ</block-glyphs>
 </font-block>
 
 <font-block>
     <block-title>Latin Extended-B</block-title>
-    <block-glyphs>ȷ</block-glyphs>
-    <!--<block-glyphs>ƀƁƂƃƄƅƆƇƈƉƊƋƌƍƎƏƐƑ<highlight>ƒ</highlight>ƓƔƕƖƗƘƙƚƛƜƝƞƟ
+    <block-glyphs><blue><!--ƀƁƂƃƄƅƆƇƈƉƊƋƌƍƎƏƐƑ</blue>ƒ<blue>ƓƔƕƖƗƘƙƚƛƜƝƞƟ
 ƠơƢƣƤƥƦƧƨƩƪƫƬƭƮƯưƱƲƳƴƵƶƷƸƹƺƻƼƽƾƿ
-ǀǁǂǃǄǅǆǇǈǉǊǋǌǍǎǏǐǑǒǓǔǕǖǗǘǙǚǛǜǝǞǟ
-ǠǡǢǣǤǥǦǧǨǩǪǫǬǭǮǯǰǱǲǳǴǵǶǷǸǹ<highlight>ǺǻǼǽǾǿ</highlight>
-ȀȁȂȃȄȅȆȇȈȉȊȋȌȍȎȏȐȑȒȓȔȕȖȗ<highlight>ȘșȚț</highlight>ȜȝȞȟ
-ȠȡȢȣȤȥȦȧȨȩȪȫȬȭȮȯȰȱȲȳȴȵȶ<highlight>ȷ</highlight>ȸȹȺȻȼȽȾȿ
-ɀɁɂɃɄɅɆɇɈɉɊɋɌɍɎɏ</block-glyphs>-->
+ǀǁǂ-->ǃǄǅǆǇǈǉǊǋǌǍǎǏǐǑǒǓǔ<!--ǕǖǗǘǙǚǛǜǝǞǟ
+Ǡǡ-->Ǣǣ<!--Ǥǥ-->ǦǧǨǩǪǫǬǭ
+<!--Ǯǯ-->ǰǱǲǳǴǵ<!--ǶǷ-->Ǹǹ</blue>ǺǻǼǽǾǿ<blue><!--
+ȀȁȂȃȄȅȆȇȈȉȊȋȌȍȎȏȐȑȒȓȔȕȖȗ--></blue>ȘșȚț<blue><!--Ȝȝ-->Ȟȟ<!--
+ȠȡȢȣȤȥ-->ȦȧȨȩ<!--ȪȫȬȭ-->Ȯȯ<!--Ȱȱ-->Ȳȳ<!--ȴȵȶ--></blue>ȷ<!--<blue>ȸȹȺȻȼȽȾȿ
+ɀɁɂɃɄɅɆɇɈɉɊɋɌɍɎɏ<blue>--></block-glyphs>
+</font-block>
+
+<font-block>
+    <block-title>Latin Extended Additional</block-title>
+    <block-glyphs><blue><!--ḀḁḂḃḄḅḆḇḈḉḊḋḌḍḎḏḐḑḒḓḔḕḖḗḘḙḚḛḜḝḞḟ
+ḠḡḢḣḤḥḦḧḨḩḪḫḬḭḮḯḰḱḲḳḴḵḶḷḸḹḺḻḼḽḾḿ
+ṀṁṂṃṄṅṆṇṈṉṊṋṌṍṎṏṐṑṒṓṔṕṖṗṘṙṚṛṜṝṞṟ
+ṠṡṢṣṤṥṦṧṨṩṪṫṬṭṮṯṰṱṲṳṴṵṶṷṸṹṺṻṼṽṾṿ
+--></blue>ẀẁẂẃẄẅ<blue><!--ẆẇẈẉẊẋẌẍẎẏẐẑẒẓẔẕẖẗẘẙẚẛẜẝẞẟ
+ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻ-->Ẽẽ<!--Ếế
+ỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞở
+ỠỡỢợỤụỦủỨứỪừỬửỮữỰự--></blue>Ỳỳ<blue><!--ỴỵỶỷ-->Ỹỹ<!--ỺỻỼỽỾỿ--></blue></block-glyphs>
 </font-block>
 
 <font-block>
     <block-title>General Punctuation</block-title>
-    <block-glyphs>–—•</block-glyphs>
+    <block-glyphs>–—‘’‚‛“”„‟†‡•…‹›‼⁄</block-glyphs>
+</font-block>
+<font-block>
+    <block-title>Superscripts and Subscripts</block-title>
+    <block-glyphs>⁰⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉</block-glyphs>
+</font-block>
+<font-block>
+    <block-title>Currency Symbols</block-title>
+    <block-glyphs>₣₤₧€</block-glyphs>
+</font-block>
+<font-block>
+    <block-title>Letterlike Symbols</block-title>
+    <block-glyphs>№™</block-glyphs>
+</font-block>
+<font-block>
+    <block-title>Number Forms</block-title>
+    <block-glyphs><blue>⅐⅑⅓⅔⅕⅖⅗⅘⅙⅚</blue>⅛⅜⅝⅞<blue>⅟</blue></block-glyphs>
+</font-block>
+<font-block>
+    <block-title>Mathematical Operators</block-title>
+    <block-glyphs>∂∆∏∑−∕∙√∞∫≈≠≤≥</block-glyphs>
+</font-block>
+
+
+<font-block>
+    <block-title><red>To be added later: Greek</red></block-title>
+    <block-title><red>To be added later: Cyrillic</red></block-title>
 </font-block>
 
 <font-block>
-    <block-title>Currency Symbols</block-title>
-    <block-glyphs>€</block-glyphs>
+    <block-title>Changelog</block-title>
+    <ul class="changelog">
+<li data-v="0.482" data-d="2026 Dec 04">Added bold weight! Completed Latin-1 Supplement and Latin Extended-A.</li>
+<li data-v="0.185" data-d="2026 Dec 01">First version up.</li>
+</ul>
 </font-block>
 <!--
-<font-block>
-    <block-title>Latin Extended Additional</block-title>
-    <block-glyphs>ḀḁḂḃḄḅḆḇḈḉḊḋḌḍḎḏḐḑḒḓḔḕḖḗḘḙḚḛḜḝḞḟ
-ḠḡḢḣḤḥḦḧḨḩḪḫḬḭḮḯḰḱḲḳḴḵḶḷḸḹḺḻḼḽḾḿ
-ṀṁṂṃṄṅṆṇṈṉṊṋṌṍṎṏṐṑṒṓṔṕṖṗṘṙṚṛṜṝṞṟ
-ṠṡṢṣṤṥṦṧṨṩṪṫṬṭṮṯṰṱṲṳṴṵṶṷṸṹṺṻṼṽṾṿ
-<highlight>ẀẁẂẃẄẅ</highlight>ẆẇẈẉẊẋẌẍẎẏẐẑẒẓẔẕẖẗẘẙẚẛẜẝẞẟ
-ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾế
-ỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞở
-ỠỡỢợỤụỦủỨứỪừỬửỮữỰự<highlight>Ỳỳ</highlight>ỴỵỶỷỸỹỺỻỼỽỾỿ</block-glyphs>
-</font-block>
 
 <font-block>
     <block-title>Latin Extended-C</block-title>
