@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Kaasiand.cool</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta property="og:title" content="Kaasiand.cool">
+    <meta property="og:description" content="the one and onion fonts">
+    <meta property="og:url" content="https://kaasiand.cool/">
+    <meta property="og:image" content="https://kaasiand.cool/assets/banner.jpg">
+    <meta property="twitter:site" content="@kaasiand">
+    <meta property="twitter:domain" content="kaasiand.cool">
+    <meta property="twitter:creator" content="@kaasiand">
+
+    <meta name="theme-color" content="#f9c418">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.gif">
+  </head>
+  <body onload="init(); loctitle();">
+    <header class="wrapper">
+        <h1><a href="./">Kaasiand.cool</a></h1>
+        <small>the one and onion</small>
+        <nav lang="nl">
+            <div><a href="./?lang=nl">Home</a></div>
+            <div><a href="webapps?lang=nl">Webapps</a></div>
+            <div><a href="games?lang=nl">Spelletjes</a></div>
+            <div><a>Lettertypen</a></div>
+        </nav>
+        <nav lang="en">
+            <div><a href="./?lang=en">Home</a></div>
+            <div><a href="webapps?lang=en">Web apps</a></div>
+            <div><a href="games?lang=en">Games</a></div>
+            <div><a>Fonts</a></div>
+        </nav>
+        <nav class="nav2">
+            <div><a href="fonts/deadserious" target="_blank">Dead Serious</a></div>
+        </nav>
+    </header>
+    <div id="main" class="wrapper">
+        <div class="container" id="cont">
+
+<div id="langpicker">
+<input onclick="loctitle('nl')" type="radio" id="rad_nl" name="taal"><label for="rad_nl">Nederlands</label>
+<input onclick="loctitle('en')" type="radio" id="rad_en" name="taal"><label for="rad_en">Engels</label>
+</div>
+
+        <span lang="nl">
+            <h2>Lettertypen</h2>
+            <p>Ik vind lettertypen dus echt hartstikke vet en ook hartstikke cursief. Ziehier mĳn creaties!</p>
+        </span>
+        <span lang="en">
+            <h2>Fonts</h2>
+            <p>I like fonts! Check out what I've made here.</p>
+        </span>
+            <hr>
+<!-- 
+
+            <img src="assets/apps_sashimi.jpg" alt="screenshot of 'Sashimi' web app" class="right">
+            <h3 id="sashimi">Sashimi</h3>
+            <p><b>Sashimi</b> is a neat little audio player that can play local music files on your machine. It comes with a cool LCD!</p>
+
+            <a href="sashimi/" class="appbtn">Go to web app</a>
+ -->
+        <div class="fontgrid">
+
+            <div id="deadserious">
+                <a href="deadserious/" class="right"><img src="assets/fonts/deadserious.png" alt="Dead Serious font sample with text 'feeling of déjà vu'"></a>
+                <h3>Dead Serious</h3>
+                <p lang="nl">Van veraf een bekend gezicht, maar van dichtbĳ…? <b>Dead&nbsp;Serious</b> brengt vertrouwde lettervormen samen met een strakke uitlĳning die iedereen met een oog voor detail echt compleet zal&nbsp;verbluffen.</p>
+                <p lang="en">A familiar face from a distance, but up close…? <b>Dead&nbsp;Serious</b> combines recognisable letterforms with a clean ironed-out look that will absolutely confuse the hell out of everyone with a keen&nbsp;eye.</p>
+                <a href="fonts/deadserious" class="appbtn" lang="nl">Dead Serious uitproberen en downloaden</a><span class="pricetag free" lang="nl">Gratis!</span>
+                <a href="fonts/deadserious" class="appbtn" lang="en">Try out or download Dead Serious</a><span class="pricetag free" lang="en">Free!</span>
+            </div>
+        </div> <!-- sluit fontgrid-->
+
+    </div><!-- sluit cont-->
+    </div><!-- sluit main-->
+
+    <footer>
+    </footer>
+
+    <script type="text/javascript" src="script.js"></script>
+  </body>
+</html>

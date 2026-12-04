@@ -19,6 +19,11 @@ function fillFooter() {
     <a href="https://kaasiand.itch.io/yakuhigh" target="_blank">YakuHigh</a>
     <a href="https://kaasiand.itch.io/bag-boy-memory" target="_blank">Bag Boy Memory</a>
     </div>
+
+    <div>
+    <a href="fonts?lang=nl" lang="nl"><b>Lettertypen</b></a><a href="fonts?lang=en" lang="en"><b>Fonts</b></a>
+    <a href="fonts/deadserious">Dead&nbsp;Serious</a>
+    </div>
 `;
 }
 
